@@ -18,6 +18,8 @@ ENTRY = (
 
 
 def main() -> None:
+    # Guard both gates locally: under 120 words and within 1-780 chars.
+    assert len(ENTRY.split()) < 120 and 1 <= len(ENTRY) <= 780
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8", newline="\n") as f:
